@@ -1,0 +1,43 @@
+=== part 1: locked policy, crash-day P&L vs the book the night before (research seeds)
+correlation with the actual crash-day P&L:
+repriced                 0.99
+spot_only                0.48
+vol_only                 0.94
+vega                     0.10
+dollar_gamma             0.48
+vega_x_iv                0.48
+stress_limit_scenario    0.99
+net_puts                 0.75
+net_calls               -0.24
+
+the ten worst crash days:
+    actual   repriced  spot_only  vol_only    vega  dollar_gamma  vega_x_iv  stress_limit_scenario  net_puts  net_calls
+-1199360.0 -1302182.0  -804112.0 -807226.0  1620.0      -16738.0      -32.0              -728233.0    -755.0       78.0
+ -599915.0  -658079.0  -173038.0 -426249.0   457.0       -3899.0     -175.0              -341046.0    -408.0      -13.0
+ -597594.0  -771654.0   106182.0 -567138.0 -2190.0        1103.0    -4087.0              -408607.0   -1117.0      773.0
+ -467127.0  -611661.0  -422627.0 -200702.0   912.0       -4171.0      476.0              -325671.0    -150.0      145.0
+ -445939.0  -464901.0  -456982.0 -376343.0 -5522.0      -12981.0     -274.0              -282408.0     165.0     -620.0
+ -437708.0  -478992.0  -401776.0 -345841.0  5978.0       -9824.0     2043.0              -275897.0     226.0     -721.0
+ -432917.0  -487926.0  -259503.0 -285688.0   393.0       -3676.0     -956.0              -274958.0     -66.0      -38.0
+ -424120.0  -509231.0    79361.0 -179372.0  1072.0        5898.0    -1745.0              -238253.0    -601.0      544.0
+ -418223.0  -478866.0  -558727.0 -239118.0  7711.0       -8675.0     2978.0              -271769.0     139.0     -319.0
+ -400475.0  -411180.0  -503524.0 -298448.0  7392.0      -10647.0     2992.0              -244120.0     -76.0     -277.0
+
+median vega the night before: 693; median net puts 86, net calls 36 contracts
+
+=== part 2: extra limits on the locked policy (research seeds; base market, and the crash day)
+                          P&L per day $  Sharpe  worst normal day $  crash day: mean $  crash day: 10th pct $  crash day: worst $
+policy                                                                                                                           
+locked (no extra limit)         38719.4    43.0            -17411.7           120284.2              -373012.7          -1199360.5
+gamma limit 5,000 skew 0        32106.0    32.4             -8797.4           117010.8              -316772.6           -655404.1
+gamma limit 5,000 skew 1        30503.4    29.2            -50375.6           120831.9              -283345.3           -582178.5
+gamma limit 2,500 skew 0        27247.4    30.5            -31826.2            83019.2              -243057.7           -788764.3
+gamma limit 2,500 skew 1        26545.0    23.4            -47214.6           130779.1              -284341.4           -668997.8
+gamma limit 1,000 skew 0        19123.2    27.2            -25705.2            86055.2              -265601.5           -562416.8
+gamma limit 1,000 skew 1        19708.2    16.8            -57935.8           141648.9              -268525.9           -745711.7
+stress limit 400k skew 0        38111.4    42.8            -17411.7           126026.8              -375652.2           -655546.9
+stress limit 400k skew 1        37221.4    44.1            -20914.5           175871.2              -169372.9           -617846.8
+stress limit 200k skew 0        36382.0    42.8             -9355.9           160384.3              -266037.8           -420884.7
+stress limit 200k skew 1        35987.3    42.4            -19540.2           196992.7              -182529.9           -366225.1
+stress limit 100k skew 0        34181.3    39.6            -14599.5           200049.2              -130672.1           -218026.3
+stress limit 100k skew 1        34530.2    39.8            -12567.1           223507.8               -72541.2           -274995.0

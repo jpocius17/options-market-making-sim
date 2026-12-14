@@ -1,0 +1,47 @@
+
+=== base
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     39103.19                 44.90            6483.77             4.85                1.39                  0.08            6.03    -15132.98                       9599.83
+join and hedge             16680.19                  6.29            4235.48             5.72               -2.14                  0.66            3.94   -296043.34                      72410.61
+locked, no flow lean       26028.14                 35.99            5080.56             5.74               -0.39                  0.07            5.12    -31393.76                       2847.27
+
+=== 1 vol-informed 35%
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     38256.14                 42.76            5635.37             4.67                2.39                  0.02            6.79    -31929.79                      11584.90
+join and hedge              9612.40                  3.02            3962.10             5.66               -3.68                  0.77            2.43   -427943.58                      86893.47
+locked, no flow lean       21721.96                 30.96            4604.39             5.65               -0.69                  0.05            4.72    -43533.67                       2744.32
+
+=== 2 vol of vol x2
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     58333.05                 31.93            6525.56             4.72                4.48                  0.03            8.94    -88105.96                      11503.57
+join and hedge              3900.25                  0.60            4434.08             5.70               -6.69                  2.18            0.88   -986548.34                      81228.34
+locked, no flow lean       23533.49                 18.78            5222.05             5.70               -1.19                  0.28            4.51    -88743.58                       2856.38
+
+=== 3 customers buy puts, sell calls
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     56644.33                 41.57            6556.04             4.74                1.34                  2.88            8.64    -39621.22                      10062.08
+join and hedge             34367.43                  5.01            4234.88             5.72               -2.06                  4.83            8.12   -780074.90                     194200.02
+locked, no flow lean       42132.45                 32.66            5302.98             5.63               -0.36                  2.98            7.95    -71337.89                       3977.64
+
+=== 4 crash on day 5
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     39033.98                  4.34            6613.07             4.84                1.36                  0.04            5.90  -1003430.44                       9546.12
+join and hedge             23207.94                  1.04            4315.21             5.66               -1.99                  2.07            5.38  -2935477.89                      74061.84
+locked, no flow lean       29398.98                  3.88            5180.30             5.70               -0.37                  0.68            5.68   -851258.63                       2725.26
+
+=== 5 competitors lean too
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     24543.13                 36.78            5071.02             5.41               -0.39                  0.11            4.84    -21438.64                       2583.29
+join and hedge             -3804.85                 -0.20            8501.49             5.82               -6.94                  1.15           -0.45  -2974015.97                     520542.00
+locked, no flow lean       19194.28                 20.80            6513.23             5.55               -2.35                  0.04            2.95    -77482.27                      12134.96
+
+=== 6 all but the crash
+                      P&L per day $  Sharpe (daily, ann.)  contracts per day  edge $/contract  adverse $/contract  inventory $/contract  net $/contract  worst day $  max |vega| $/pt (median ep.)
+locked                     17983.87                  8.11            5010.92             5.09               -1.91                  0.71            3.59   -213577.09                       4324.27
+join and hedge           -110177.95                 -1.39           10292.55             5.77              -21.43                  5.52          -10.70 -11334118.00                     782015.72
+locked, no flow lean      -36227.48                -12.50            7193.10             5.08              -10.48                  0.67           -5.04   -324106.59                      21879.88
+
+=== crash day (day 5) P&L across seeds
+locked                 mean       47,485  worst   -1,003,430  best    1,009,091  | vega held into it: median      -705, range   -15,927 to    17,491
+join and hedge         mean      133,710  worst   -2,935,478  best    2,861,277  | vega held into it: median     4,677, range  -150,067 to   131,765
+locked, no flow lean   mean       73,509  worst     -851,259  best    1,612,452  | vega held into it: median        -4, range    -5,039 to     5,942
