@@ -131,6 +131,9 @@ The edge from reading flow is real in the model, but it's fragile. It lasts only
 - The order flow is a model. The informed share, how far informed traders can see, the 25% tie share and the share of market volume I see are all assumptions. The dollar figures scale with them.
 - Competitors quote fair value plus a fixed spread. They don't hold inventory, and they only lean on flow in one stress market.
 - Realized vol equals at-the-money implied vol, so wing options' extra implied vol is free in the model.
+- I hedge with the plain Black-Scholes delta at each option's own vol. In my model the smile moves with spot and vol moves against spot, so the delta a desk would actually use (one that includes the skew) is different. Some of what I count as adverse selection or inventory is really hedging with the wrong delta.
+- Time decay runs smoothly through each trading day, with no jump overnight. A real book loses a night's theta at the open.
+- My quote moves a penny ahead of the competitors and they never respond, so part of the locked policy's extra volume would get competed away.
 - One-minute steps, with no quote latency, no partial fills, no early exercise, no expiry or pin risk, and two expiries only. Positions are marked at fair value at the end of each run, not unwound.
 - Fees and hedge costs are my assumptions. Real market-maker fees vary by exchange and volume tier.
 - The crash addendum came after the holdout, so it's research, not a test.

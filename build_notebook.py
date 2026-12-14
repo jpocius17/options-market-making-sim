@@ -253,6 +253,9 @@ Limits:
 - The order flow is a model. The informed share, how far informed traders see, the 25% tie share and how much flow I see are all assumptions, and the dollar results scale with them.
 - Competitors quote fair value plus a fixed spread. They have no inventory and only lean on flow in one stress market.
 - Realized vol equals at-the-money vol, so the smile's extra implied vol in the wings is free in the model (see market 3).
+- Hedging uses the plain Black-Scholes delta. In this model the smile moves with spot and vol moves against spot, so a skew-adjusted delta would be more accurate. Some of the measured adverse selection and inventory is hedging with the wrong delta.
+- Time decay runs smoothly through each trading day, with no overnight jump.
+- When my quote moves a penny ahead of the competitors, they never respond, so part of the extra volume would get competed away.
 - Steps are one minute, with no quote latency, no partial fills, no early exercise, no expiry or pin risk, and only two expiries. The book is marked at fair value at the end of each run rather than unwound.
 - Fees ($0.15 a contract) and hedge costs ($0.006 a share) are assumptions. Real market-maker fees vary by exchange and volume tier.
 - The crash addendum came after the holdout, so it's research, not a test.
